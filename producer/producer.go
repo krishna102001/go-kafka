@@ -43,6 +43,7 @@ func PushCommentToQueue(topic string, message []byte) error {
 	if err != nil {
 		return err
 	}
+	log.Println("-------------------- kafka connected successfully -------------------")
 	defer producer.Close()
 	msg := &sarama.ProducerMessage{
 		Topic: topic,
@@ -53,7 +54,7 @@ func PushCommentToQueue(topic string, message []byte) error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("Message is tored in topis(%s)/partition(%d)/offset(%d)\n", topic, partition, offset)
+	fmt.Printf("Message is stored in topis(%s)/partition(%d)/offset(%d)\n", topic, partition, offset)
 	return nil
 }
 
